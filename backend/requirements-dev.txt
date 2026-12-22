@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+# only if you add an ONNX clothing model
+onnxruntime>=1.17
