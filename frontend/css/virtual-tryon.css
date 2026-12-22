@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu&display=swap");
+
+/* Virtual Try-On — uses the same theme variables as the rest of the app (global.css) */
+
+/* Main card: plain .card look (white, border, shadow) like every other page */
+.vt-card{display:grid;gap:22px}
+
+/* Upload grid */
+.vt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+
+/* Upload box: same navy + gold dashed dropzone as the Upload Clothes page */
+.vt-upload{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  min-height:320px;padding:28px 20px;margin:0;
+  border:1.5px dashed var(--gold);border-radius:18px;
+  background:linear-gradient(160deg,#111827 0%,#1c2740 100%);
+  color:#cbd5e1;text-align:center;cursor:pointer;box-shadow:var(--shadow);
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.vt-upload:hover,.vt-upload:focus-within{border-style:solid;box-shadow:0 12px 32px rgba(17,24,39,.25)}
+.vt-upload strong{color:#fff;font-family:var(--display);font-size:1.1rem;font-weight:600}
+.vt-upload input[type=file]{display:none}
+
+/* Placeholder inside the box (gold disc + hint), same as the Upload page */
+.vt-placeholder{display:grid;justify-items:center;gap:12px;color:#94a3b8;font-size:.92rem}
+.vt-placeholder .disc{
+  display:grid;place-items:center;width:68px;height:68px;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.vt-placeholder .disc svg{width:30px;height:30px}
+.vt-upload:hover .disc{transform:scale(1.15)}
+
+/* Image preview */
+.vt-preview{
+  width:100%;height:260px;object-fit:contain;
+  border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,112,.35);
+}
+
+/* Options row: labels and dropdowns come from global.css (same as other forms) */
+.vt-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.vt-options .field{min-width:0;margin-bottom:0}
+
+/* Generate button: same bubble hover as the Upload page action bar */
+.vt-card .block{min-height:48px;font-size:1rem;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .2s}
+.vt-card .block:not(:disabled):hover,.vt-card .block:not(:disabled):focus-visible{
+  transform:scale(1.02);box-shadow:0 10px 24px rgba(212,175,112,.55)}
+.vt-card .block:not(:disabled):active{transform:scale(.98)}
+
+/* Status line */
+.vt-status{margin:0;text-align:center;font-size:.9rem}
+
+/* Result */
+.vt-output{text-align:center}
+.vt-output:empty{display:none}
+.vt-output h2{margin-bottom:14px}
+.vt-result-image{
+  display:block;width:min(100%,520px);max-height:720px;object-fit:contain;margin:0 auto;
+  border:1px solid var(--border);border-radius:var(--radius);background:#f1f5f9;box-shadow:var(--shadow);
+}
+
+/* Download button centred under the result */
+.vt-card > a.btn{justify-self:center}
+
+@media (max-width:760px){
+  .vt-grid{grid-template-columns:1fr}
+  .vt-options{grid-template-columns:1fr}
+  .vt-options .field{margin-bottom:15px}
+  .vt-upload{min-height:260px}
+  .vt-preview{height:230px}
+}
+@media (prefers-reduced-motion:reduce){
+  .vt-upload,.vt-placeholder .disc,.vt-card .block{transition:none}
+  .vt-upload:hover .disc,.vt-card .block:hover{transform:none}
+}

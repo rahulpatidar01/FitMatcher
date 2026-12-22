@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080F1D">
+
+  <title>FitMatcher</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo/fitmatcher-monogram.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/startup.css">
+</head>
+
+<body class="startup-page">
+
+  <main class="startup-screen" id="startup">
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="startup-content">
+
+      <!-- LOGO -->
+      <section class="brand-section">
+        <div class="logo-frame">
+          <img
+            src="assets/logo/fitmatcher-monogram.svg"
+            alt="FitMatcher Logo"
+            class="brand-logo"
+          >
+        </div>
+
+        <h1 class="brand-name">
+          Fit<span>Matcher</span>
+        </h1>
+
+        <p class="brand-tagline">
+          OUTFIT MATCHING &amp; STYLING
+        </p>
+      </section>
+
+      <!-- LOADING -->
+      <section class="loading-section" id="progressArea" hidden>
+
+        <div class="loading-heading">
+          <span id="progressLabel">Checking session...</span>
+          <strong id="progressNumber">0%</strong>
+        </div>
+
+        <div
+          class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="App loading progress"
+          data-i18n-aria="startup.progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-shine"></div>
+        </div>
+
+        <p class="loading-description" id="progressHint">
+          Getting your style ready...
+        </p>
+
+        <!-- LOADING STEPS -->
+        <div class="loading-steps">
+
+          <div class="loading-step" id="stepSession">
+            <span class="step-icon">1</span>
+            <span>Checking session</span>
+            <span class="step-status"></span>
+          </div>
+
+          <div class="loading-step" id="stepWardrobe">
+            <span class="step-icon">2</span>
+            <span>Loading your wardrobe</span>
+            <span class="step-status"></span>
+          </div>
+
+          <div class="loading-step" id="stepMatches">
+            <span class="step-icon">3</span>
+            <span>Preparing matches</span>
+            <span class="step-status"></span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ERROR -->
+      <section class="error-section" id="startupError" hidden>
+
+        <div class="error-icon">!</div>
+
+        <h2>Connection problem</h2>
+
+        <p id="errorMessage">
+          We couldn't connect to FitMatcher.
+          Please check your internet connection.
+        </p>
+
+        <button type="button" id="retryButton">
+          Try Again
+        </button>
+
+      </section>
+
+    </div>
+
+    <footer class="startup-footer">
+      YOUR STYLE. YOUR WAY.
+    </footer>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/startup.js"></script>
+
+</body>
+</html>

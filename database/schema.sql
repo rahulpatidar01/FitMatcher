@@ -1,0 +1,171 @@
+-- FitMatcher MySQL 8 schema. Also the source for the SQLite development database.
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  username VARCHAR(60) UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  avatar_ref VARCHAR(500),
+  language VARCHAR(8),
+  is_verified SMALLINT NOT NULL DEFAULT 0,
+  is_guest SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS auth_sessions (
+  id CHAR(32) PRIMARY KEY,
+  user_id INT NOT NULL,
+  expires_at BIGINT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS user_preferences (
+  user_id INT PRIMARY KEY,
+  fashion_category VARCHAR(10) NOT NULL DEFAULT 'unisex',
+  style_notes VARCHAR(500) NOT NULL DEFAULT '',
+  notifications_enabled SMALLINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS clothing_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  category VARCHAR(20) NOT NULL,
+  gender VARCHAR(10) NOT NULL DEFAULT 'unisex',
+  is_favourite SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS clothing_attributes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  item_id INT NOT NULL,
+  attr_name VARCHAR(30) NOT NULL,
+  attr_value VARCHAR(255) NOT NULL,
+  source VARCHAR(10) NOT NULL DEFAULT 'detected',
+  confidence DECIMAL(4,3) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE (item_id, attr_name),
+  FOREIGN KEY (item_id) REFERENCES clothing_items(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS clothing_images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  item_id INT NOT NULL,
+  storage_ref VARCHAR(500) NOT NULL,
+  sha256 CHAR(64) NOT NULL,
+  width INT NOT NULL,
+  height INT NOT NULL,
+  size_bytes INT NOT NULL,
+  phash CHAR(16) NOT NULL DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (item_id) REFERENCES clothing_items(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS occasions (
+  code VARCHAR(20) PRIMARY KEY,
+  formality DECIMAL(3,1) NOT NULL,
+  sort_order INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS outfits (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  occasion VARCHAR(20) NOT NULL,
+  source VARCHAR(12) NOT NULL DEFAULT 'manual',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (occasion) REFERENCES occasions(code)
+);
+CREATE TABLE IF NOT EXISTS outfit_items (
+  outfit_id INT NOT NULL,
+  item_id INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (outfit_id, item_id),
+  FOREIGN KEY (outfit_id) REFERENCES outfits(id) ON DELETE CASCADE,
+  FOREIGN KEY (item_id) REFERENCES clothing_items(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS outfit_scores (
+  outfit_id INT PRIMARY KEY,
+  overall INT NOT NULL,
+  colour INT NOT NULL,
+  style INT NOT NULL,
+  pattern INT NOT NULL,
+  occasion INT NOT NULL,
+  balance INT NOT NULL,
+  feedback TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (outfit_id) REFERENCES outfits(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS outfit_recommendations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  occasion VARCHAR(20) NOT NULL,
+  position INT NOT NULL,
+  score INT NOT NULL,
+  payload TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (occasion) REFERENCES occasions(code)
+);
+CREATE TABLE IF NOT EXISTS favourites (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  outfit_id INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE (user_id, outfit_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (outfit_id) REFERENCES outfits(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS user_activity (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  action VARCHAR(40) NOT NULL,
+  detail VARCHAR(190) NOT NULL DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+-- Holds both password reset and email verification tokens (see purpose).
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  token_hash CHAR(64) NOT NULL UNIQUE,
+  purpose VARCHAR(10) NOT NULL,
+  expires_at BIGINT NOT NULL,
+  used SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  code VARCHAR(40) NOT NULL,
+  is_read SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE INDEX idx_sessions_user ON auth_sessions (user_id);
+CREATE INDEX idx_items_user ON clothing_items (user_id, category);
+CREATE INDEX idx_images_item ON clothing_images (item_id);
+CREATE INDEX idx_images_hash ON clothing_images (sha256);
+CREATE INDEX idx_outfits_user ON outfits (user_id);
+CREATE INDEX idx_recs_user ON outfit_recommendations (user_id);
+CREATE INDEX idx_activity_user ON user_activity (user_id);
+CREATE INDEX idx_notes_user ON notifications (user_id);
+-- Required reference data (not demo data).
+INSERT INTO occasions (code, formality, sort_order) VALUES
+ ('college',2.0,1),('office',4.0,2),('business',5.0,3),('casual',2.0,4),('party',3.8,5),('wedding',4.5,6),
+ ('festival',4.0,7),('travel',1.8,8),('sports',1.0,9),('date',3.3,10),('formal',5.0,11),('daily',2.3,12);

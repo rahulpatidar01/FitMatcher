@@ -1,0 +1,7 @@
+.builder{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+.picker{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px}
+.pick{flex:0 0 118px;border:2px solid var(--border);border-radius:12px;background:var(--white);padding:6px;cursor:pointer;font:inherit;color:inherit;font-size:.76rem}
+.pick img{width:100%;aspect-ratio:1;object-fit:contain}
+.pick[aria-pressed=true]{border-color:var(--gold);background:#fdf8ee}
+.stage{position:sticky;top:84px}
+.tabs{margin:0 0 14px;gap:8px}

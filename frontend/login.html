@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In · FitMatcher</title>
+  <meta name="theme-color" content="#111827">
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo/fitmatcher-monogram.svg">
+  <link rel="apple-touch-icon" href="assets/logo/fitmatcher-icon.svg">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <select class="auth-lang" id="authLang"
+          aria-label="Language"
+          data-i18n-aria="settings.language">
+  </select>
+
+  <div class="auth">
+
+    <aside class="auth-art">
+      <h2 data-i18n="brand.hero"></h2>
+      <p data-i18n="brand.sub"></p>
+
+      <ul>
+        <li data-i18n="brand.point1"></li>
+        <li data-i18n="brand.point2"></li>
+        <li data-i18n="brand.point3"></li>
+      </ul>
+
+      <img class="mark" src="assets/logo/fitmatcher-icon.svg" alt="">
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+
+        <img class="logo"
+             src="assets/logo/fitmatcher-logo.svg"
+             alt="FitMatcher - Outfit Matching &amp; Styling">
+
+        <div id="message" role="alert" hidden></div>
+
+        <!-- Mobile number -->
+        <section id="phoneView">
+          <h1 data-i18n="auth.phoneTitle"></h1><br>
+
+          <form id="phoneForm" novalidate>
+            <div class="field">
+              <label for="phone" data-i18n="auth.phone"></label>
+
+              <div class="phone">
+                <span class="prefix">+91</span>
+                <input
+                  id="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  maxlength="14"
+                  placeholder="98765 43210"
+                  required>
+              </div>
+            </div>
+
+            <button class="btn block" type="submit" data-i18n="auth.sendOtp"></button>
+          </form>
+        </section>
+
+        <!-- OTP verification -->
+        <section id="otpView" hidden>
+          <h1 data-i18n="auth.otp"></h1>
+          <p class="muted" id="otpSent"></p>
+
+          <form id="otpForm" novalidate>
+            <div class="field">
+              <label for="code" data-i18n="auth.otp"></label>
+
+              <input
+                id="code"
+                class="otp"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                placeholder="••••••"
+                required>
+            </div>
+
+            <button class="btn block" type="submit" data-i18n="auth.verify"></button>
+          </form>
+
+          <p class="or">
+            <button type="button" class="linkbtn" id="resend" disabled></button>
+          </p>
+
+          <p class="or">
+            <button type="button" class="linkbtn" id="changeNumber" data-i18n="auth.changeNumber"></button>
+          </p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Demo OTP notification (compact toast) -->
+  <div id="otpNotification"
+       class="otp-notification"
+       role="status"
+       aria-live="polite"
+       hidden>
+
+    <div class="otp-notification-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.5l4.5 4.5L19 7.5"/>
+      </svg>
+    </div>
+
+    <div class="otp-notification-body">
+      <div class="otp-notification-head">
+        <strong>FitMatcher</strong>
+        <span>Just now</span>
+      </div>
+      <p>Your verification code</p>
+      <div class="notification-code" id="notificationCode"></div>
+      <small>Demo only · No SMS sent</small>
+    </div>
+
+    <button type="button" class="otp-notification-close" id="otpNotificationClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+
+    <span class="otp-notification-bar" aria-hidden="true"></span>
+  </div>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
