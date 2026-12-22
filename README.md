@@ -2,17 +2,20 @@
 Outfit Matching & Styling: a virtual wardrobe that analyses clothing photos, ranks outfit
 combinations, rates the outfits you build and previews them on a 3D mannequin. 12 languages.
 
-## Quick start (Hinglish)
-1. Python 3.10 ya usse naya install karein (Windows me "Add Python to PATH" tick karein).
-2. Zip ko extract karein.
-3. Windows: `start-windows.bat` par double click. Mac/Linux: `sh start-mac-linux.sh`.
-4. Pehli baar packages download honge (internet chahiye). Phir browser me http://localhost:5000 kholein.
+## Quick start
+1. Install Python 3.10 or newer (on Windows, tick "Add Python to PATH").
+2. Clone or download the repository and open the folder.
+3. Windows: double-click `start-windows.bat`. Mac/Linux: run `sh start-mac-linux.sh`.
+4. The first run downloads the packages (internet needed). Then open http://localhost:5000 in your browser.
 
-HTML file ko seedha double click karke mat kholiye; server chalna zaroori hai.
-MySQL ke bina bhi chalega (SQLite apne aap banta hai).
+Do not open the HTML files by double-clicking them; the server must be running.
+MySQL is not required: SQLite is created automatically.
+
+Settings (database, image storage, SMS, virtual try-on) are read from `backend/.env`.
+Copy `backend/.env.example` to `backend/.env` and fill in only what you need. Never commit `.env`.
 
 ## What was tested, and what was not
-**Tested:** 23 automated tests, and a Chromium run of mobile + OTP sign-in, language selection, upload,
+**Tested:** 26 automated tests, and a Chromium run of mobile + OTP sign-in, language selection, upload,
 wardrobe editing, matching, builder, favourites, profile, settings, language switching,
 new set / Old folder, 360px / 820px layouts, and the 3D mannequin (rotate, zoom, pinch;
 software-rendered WebGL). All on SQLite with local image storage,
@@ -41,7 +44,7 @@ using simple drawn garment images.
   labelled and users can correct them. Floral and geometric prints are usually reported as "printed".
 - Texture is only a rough smooth/textured guess.
 - Terms and conditions text is a short placeholder-level statement; get proper legal text and a
-  privacy policy before public use. There is no self-service account deletion screen.
+  privacy policy before public use.
 - Rate limiting is kept in memory, per server process.
 
 ## Folders
